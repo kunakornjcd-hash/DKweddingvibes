@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Wishes</title>
+
+    <style>
+        body {
+            font-family: "Prompt", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, #fdeef4, #f7f5ff);
+            color: #6a6a6a;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header-title {
+            font-size: 36px;
+            color: #d28cb7;
+            font-weight: 600;
+        }
+
+        .wedding-img {
+            width: 100%;
+            max-width: 650px;
+            border-radius: 20px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+            margin: 20px auto;
+        }
+
+        .music-box {
+            margin-top: 12px;
+            background: #ffffffaa;
+            padding: 12px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        h2 {
+            color: #c77bb7;
+            margin-top: 30px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 130px;
+            padding: 14px;
+            border-radius: 15px;
+            border: 1px solid #e2c8e7;
+            background: #fff;
+            font-size: 16px;
+            box-shadow: 0 3px 10px #f1dff9;
+        }
+
+        button {
+            background: #d7a6d9;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 14px;
+            box-shadow: 0 3px 10px #e2c5ed;
+        }
+
+        button:hover {
+            background: #c58bc9;
+        }
+
+        .wish-list {
+            margin-top: 35px;
+            background: #ffffffdd;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .wish-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f3d9f6;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-title">ส่งคำอวยพรให้บ่าวสาว</div>
+
+    <!-- ภาพงานแต่ง -->
+    <img src="wedding.jpg" class="wedding-img" alt="Wedding Photo">
+
+    <!-- เพลง -->
+    <div class="music-box">
+        <audio id="bgm" controls autoplay loop>
+            <source src="rocket_to_the_moon.mp3" type="audio/mpeg">
+            ไม่สามารถเล่นเพลงได้
+        </audio>
+        <div style="font-size:14px; color:#9b6aa1;">🎵 Rocket to the Moon – Kawin</div>
+    </div>
+
+    <h2>พิมพ์คำอวยพร</h2>
+    <textarea id="wishInput" placeholder="อวยพรบ่าวสาวที่นี่…"></textarea>
+    <button onclick="addWish()">ส่งคำอวยพร</button>
+
+    <div class="wish-list">
+        <h2>คำอวยพรทั้งหมด</h2>
+        <div id="wishContainer"></div>
+    </div>
+</div>
+
+<script>
+    let wishes = JSON.parse(localStorage.getItem("wishes")) || [];
+
+    function displayWishes() {
+        const container = document.getElementById("wishContainer");
+        container.innerHTML = "";
+
+        wishes.forEach((wish) => {
+            const div = document.createElement("div");
+            div.classList.add("wish-item");
+            div.innerHTML = wish;
+            container.appendChild(div);
+        });
+    }
+
+    function addWish() {
+        const input = document.getElementById("wishInput");
+        if (input.value.trim() === "") {
+            alert("กรุณาพิมพ์คำอวยพรก่อนค่ะ");
+            return;
+        }
+        wishes.unshift(input.value.trim());
+        localStorage.setItem("wishes", JSON.stringify(wishes));
+        input.value = "";
+        displayWishes();
+    }
+
+    displayWishes();
+</script>
+
+</body>
+</html>
